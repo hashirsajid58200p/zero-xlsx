@@ -59,7 +59,7 @@ function isFormula(value: CellValue): value is FormulaValue {
   );
 }
 
-function inferColumns<T extends Record<string, unknown>>(
+function inferColumns<T extends object>(
   rows: readonly T[]
 ): ColumnDef<T>[] {
   const seen = new Set<string>();
@@ -181,7 +181,7 @@ function resolvePrintConfig(print?: boolean | PrintOptions): Required<PrintOptio
   };
 }
 
-export function buildWorksheet<T extends Record<string, unknown>>(
+export function buildWorksheet<T extends object>(
   input: SheetInput<T>,
   sanitizedName: string,
   defaultTheme: ThemeName,
@@ -456,7 +456,9 @@ export function buildWorksheet<T extends Record<string, unknown>>(
         align:
           col.align ??
           (summary && typeof summary === 'object' && 'label' in summary
-            ? 'left'
+            ? isRtl
+              ? 'right'
+              : 'left'
             : resolveDefaultAlign(0, summaryFormat)),
       };
       const styleIdx = styles.registerStyle(

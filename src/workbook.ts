@@ -13,7 +13,7 @@ import { createZip, type ZipEntry } from './zip';
 export const XLSX_MIME_TYPE =
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
-function normalizeInput<T extends Record<string, unknown>>(
+function normalizeInput<T extends object>(
   input: XlsxInput<T>,
   options?: ArrayExportOptions<T>
 ): WorkbookInput {
@@ -42,18 +42,21 @@ function normalizeInput<T extends Record<string, unknown>>(
  * Converts typed JSON rows, a single sheet config, or a multi-sheet workbook
  * into a styled, spec-compliant `.xlsx` file (`Uint8Array`). Zero runtime dependencies.
  */
-export async function toXlsx<
-  T extends Record<string, unknown> = Record<string, unknown>,
->(input: readonly T[], options?: ArrayExportOptions<T>): Promise<Uint8Array>;
-export async function toXlsx<
-  T extends Record<string, unknown> = Record<string, unknown>,
->(input: SheetInput<T> | WorkbookInput): Promise<Uint8Array>;
-export async function toXlsx<
-  T extends Record<string, unknown> = Record<string, unknown>,
->(input: XlsxInput<T>, options?: ArrayExportOptions<T>): Promise<Uint8Array>;
-export async function toXlsx<
-  T extends Record<string, unknown> = Record<string, unknown>,
->(input: XlsxInput<T>, options?: ArrayExportOptions<T>): Promise<Uint8Array> {
+export async function toXlsx<T extends object = Record<string, unknown>>(
+  input: readonly T[],
+  options?: ArrayExportOptions<T>
+): Promise<Uint8Array>;
+export async function toXlsx<T extends object = Record<string, unknown>>(
+  input: SheetInput<T> | WorkbookInput
+): Promise<Uint8Array>;
+export async function toXlsx<T extends object = Record<string, unknown>>(
+  input: XlsxInput<T>,
+  options?: ArrayExportOptions<T>
+): Promise<Uint8Array>;
+export async function toXlsx<T extends object = Record<string, unknown>>(
+  input: XlsxInput<T>,
+  options?: ArrayExportOptions<T>
+): Promise<Uint8Array> {
   const wb = normalizeInput(input, options);
   const defaultTheme = wb.theme ?? 'clean';
   const defaultEscapeFormulas = wb.escapeFormulas ?? true;
@@ -166,9 +169,10 @@ function normalizeFilename(filename: string): string {
 /**
  * Generates an `.xlsx` `Blob` ready for Browser or Edge environments.
  */
-export async function toXlsxBlob<
-  T extends Record<string, unknown> = Record<string, unknown>,
->(input: XlsxInput<T>, options?: ArrayExportOptions<T>): Promise<Blob> {
+export async function toXlsxBlob<T extends object = Record<string, unknown>>(
+  input: XlsxInput<T>,
+  options?: ArrayExportOptions<T>
+): Promise<Blob> {
   const bytes = await toXlsx(input, options);
   const copy = new Uint8Array(bytes.byteLength);
   copy.set(bytes);
@@ -179,9 +183,7 @@ export async function toXlsxBlob<
  * Generates a Web Standard `Response` with `.xlsx` download headers.
  * Ideal for Next.js App Router, Hono, Cloudflare Workers, Deno, and Bun.
  */
-export async function toXlsxResponse<
-  T extends Record<string, unknown> = Record<string, unknown>,
->(
+export async function toXlsxResponse<T extends object = Record<string, unknown>>(
   input: XlsxInput<T>,
   filename = 'export.xlsx',
   options?: ArrayExportOptions<T>
@@ -204,9 +206,7 @@ export async function toXlsxResponse<
 /**
  * Triggers an instant `.xlsx` file download in the browser.
  */
-export async function downloadXlsx<
-  T extends Record<string, unknown> = Record<string, unknown>,
->(
+export async function downloadXlsx<T extends object = Record<string, unknown>>(
   input: XlsxInput<T>,
   filename = 'export.xlsx',
   options?: ArrayExportOptions<T>

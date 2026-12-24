@@ -52,7 +52,7 @@ export type SummaryType =
   | { label: string }
   | { formula: (range: string) => string; result?: number | string };
 
-export interface ColumnDef<T extends Record<string, unknown> = Record<string, unknown>> {
+export interface ColumnDef<T extends object = Record<string, unknown>> {
   /**
    * Property key on each row object (provides full TypeScript autocomplete)
    * or a nested dot-path like `"customer.address.city"`.
@@ -95,7 +95,7 @@ export interface PrintOptions {
   paperSize?: 'a4' | 'letter';
 }
 
-export interface SheetInput<T extends Record<string, unknown> = Record<string, unknown>> {
+export interface SheetInput<T extends object = Record<string, unknown>> {
   /** Worksheet tab name (sanitized to <=31 Excel-safe chars; default: "Sheet1") */
   name?: string;
   /** Optional merged executive report title banner row at the top of the sheet */
@@ -140,10 +140,10 @@ export interface WorkbookInput {
   escapeFormulas?: boolean;
 }
 
-export type ArrayExportOptions<T extends Record<string, unknown> = Record<string, unknown>> =
+export type ArrayExportOptions<T extends object = Record<string, unknown>> =
   Omit<SheetInput<T>, 'rows'> & Pick<WorkbookInput, 'creator' | 'compress'>;
 
-export type XlsxInput<T extends Record<string, unknown> = Record<string, unknown>> =
+export type XlsxInput<T extends object = Record<string, unknown>> =
   | readonly T[]
   | SheetInput<T>
   | WorkbookInput;

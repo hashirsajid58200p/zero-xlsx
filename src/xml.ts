@@ -79,10 +79,11 @@ export function humanizeKey(key: string): string {
     .replace(/\b\w/g, (ch) => ch.toUpperCase());
 }
 
-export function getNestedValue(row: Record<string, unknown>, key: string): unknown {
-  if (key in row) return row[key];
+export function getNestedValue(row: object, key: string): unknown {
+  const record = row as Record<string, unknown>;
+  if (key in record) return record[key];
   if (!key.includes('.')) return undefined;
-  let current: unknown = row;
+  let current: unknown = record;
   const parts = key.split('.');
   for (let i = 0; i < parts.length; i++) {
     if (current === null || current === undefined || typeof current !== 'object') {

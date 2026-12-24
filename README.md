@@ -10,10 +10,11 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/zero-xlsx"><img src="https://img.shields.io/npm/v/zero-xlsx?color=16A34A&style=flat-square" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/zero-xlsx"><img src="https://img.shields.io/npm/dm/zero-xlsx?color=22C55E&style=flat-square" alt="npm monthly downloads" /></a>
   <a href="https://github.com/hashirsajid58200p/zero-xlsx/actions/workflows/ci.yml"><img src="https://github.com/hashirsajid58200p/zero-xlsx/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/dependencies-0-16A34A?style=flat-square" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/gzipped-10.5%20KB-22C55E?style=flat-square" alt="10.5 KB gzipped" />
-  <img src="https://img.shields.io/badge/TypeScript-Included-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript Included" />
   <a href="https://github.com/hashirsajid58200p/zero-xlsx/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-111112?style=flat-square" alt="MIT License" /></a>
 </p>
 

@@ -1,5 +1,8 @@
 node_modules/
 dist/
 examples/*.xlsx
+site/vendor/
+site/icon.png
+site/social-preview.png
 *.tgz
 .DS_Store

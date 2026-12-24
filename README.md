@@ -19,6 +19,12 @@
 </p>
 
 <p align="center">
+  <a href="https://hashirsajid58200p.github.io/zero-xlsx/"><strong>Live Browser Playground</strong></a> ·
+  <a href="https://www.npmjs.com/package/zero-xlsx">npm</a> ·
+  <a href="https://github.com/hashirsajid58200p/zero-xlsx">GitHub</a>
+</p>
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/hashirsajid58200p/zero-xlsx/main/docs/social-preview.png" alt="zero-xlsx JSON to styled Excel preview" width="760" />
 </p>
 

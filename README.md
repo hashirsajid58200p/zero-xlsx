@@ -232,7 +232,7 @@ cat invoices.json | npx zero-xlsx -o invoices.xlsx --theme corporate --rtl
 
 *Snapshot verified against public npm registry metadata as of December 2026.*
 
-| Capability | `exceljs` (`4.4.0`) | `xlsx` (`0.18.5` npm) | `write-excel-file` (`4.1.23`) | **`zero-xlsx` (`0.1.0`)** |
+| Capability | `exceljs` (`4.4.0`) | `xlsx` (`0.18.5` npm) | `write-excel-file` (`4.1.23`) | **`zero-xlsx` (`0.1.1`)** |
 | :--- | :---: | :---: | :---: | :---: |
 | **Write styled `.xlsx`** | Yes (manual setup) | Paid Pro edition | Yes (per-cell options) | **Yes (1-line themes + conditional)** |
 | **Read / parse `.xlsx`** | **Yes** | **Yes** | No *(separate package)* | **No (write-only)** |

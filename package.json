@@ -1,6 +1,6 @@
 {
   "name": "zero-xlsx",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency TypeScript JSON-to-XLSX exporter (~10 KB gzipped) with themes, cached summary formulas, print setup, RTL, and Node/Browser/Edge support.",
   "license": "MIT",
   "author": "Hashir Sajid <hashirsajid58200p@gmail.com>",

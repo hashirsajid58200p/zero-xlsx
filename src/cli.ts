@@ -63,7 +63,7 @@ async function main(): Promise<void> {
       return;
     }
     if (arg === '-v' || arg === '--version') {
-      process.stdout.write('zero-xlsx 0.1.0\n');
+      process.stdout.write('zero-xlsx 0.1.1\n');
       return;
     }
     if ((arg === '-o' || arg === '--out') && args[i + 1]) {

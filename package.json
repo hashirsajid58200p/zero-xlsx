@@ -1,7 +1,7 @@
 {
   "name": "zero-xlsx",
   "version": "0.1.0",
-  "description": "Zero-dependency, tiny (<10KB) TypeScript JSON-to-XLSX exporter with themes, cached formulas, print setup, RTL, and Edge/Browser/Node support.",
+  "description": "Zero-dependency TypeScript JSON-to-XLSX exporter (~10 KB gzipped) with themes, cached summary formulas, print setup, RTL, and Node/Browser/Edge support.",
   "license": "MIT",
   "author": "Hashir Sajid <hashirsajid58200p@gmail.com>",
   "homepage": "https://github.com/hashirsajid58200p/zero-xlsx#readme",
@@ -12,6 +12,11 @@
   "bugs": {
     "url": "https://github.com/hashirsajid58200p/zero-xlsx/issues"
   },
+  "funding": {
+    "type": "patreon",
+    "url": "https://www.patreon.com/c/HashirSajid"
+  },
+  "packageManager": "pnpm@12.5.1",
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.cjs",
@@ -29,28 +34,22 @@
   },
   "files": [
     "dist",
-    "assets/icon-128.png",
     "README.md",
     "LICENSE"
   ],
   "keywords": [
     "xlsx",
     "excel",
+    "spreadsheet",
     "json-to-xlsx",
     "json-to-excel",
-    "export-excel",
-    "excel-export",
+    "export",
+    "workbook",
     "styled-xlsx",
-    "spreadsheet",
     "typescript",
     "esm",
     "zero-dependency",
-    "edge",
-    "cloudflare-workers",
-    "nextjs",
-    "browser",
-    "exceljs-alternative",
-    "cli"
+    "browser"
   ],
   "engines": {
     "node": ">=18.0.0"

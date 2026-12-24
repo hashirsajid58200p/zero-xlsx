@@ -1,51 +1,25 @@
 <p align="center">
-  <img src="./assets/icon-256.png" width="96" height="96" alt="zero-xlsx logo" />
+  <img src="https://raw.githubusercontent.com/hashirsajid58200p/zero-xlsx/main/assets/icon-256.png" width="96" height="96" alt="zero-xlsx logo" />
 </p>
 
 <h1 align="center">zero-xlsx</h1>
 
 <p align="center">
-  <strong>Zero-dependency, ~8.1 KB gzipped TypeScript JSON-to-XLSX exporter for Node, Browser, and Edge runtimes.</strong><br />
-  Styled executive themes, pre-computed cached Excel formulas, auto-width columns, print setup, RTL support, and formula-injection defense — in one call.
+  <strong>Export typed JSON arrays to styled <code>.xlsx</code> spreadsheets in Node.js, browsers, and Edge runtimes.</strong><br />
+  Zero dependencies · 10.5 KB gzipped (unminified, readable build) · Built-in TypeScript types · Pre-computed Excel summary formulas.
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/zero-xlsx"><img src="https://img.shields.io/badge/npm-zero--xlsx-16A34A?style=flat-square&logo=npm&logoColor=white" alt="npm zero-xlsx" /></a>
-  <img src="https://img.shields.io/badge/gzipped-8.1%20KB-22C55E?style=flat-square" alt="8.1 KB gzipped" />
+  <a href="https://github.com/hashirsajid58200p/zero-xlsx/actions/workflows/ci.yml"><img src="https://github.com/hashirsajid58200p/zero-xlsx/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/dependencies-0-16A34A?style=flat-square" alt="Zero Dependencies" />
-  <img src="https://img.shields.io/badge/TypeScript-First-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript First" />
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-111112?style=flat-square" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/gzipped-10.5%20KB-22C55E?style=flat-square" alt="10.5 KB gzipped" />
+  <img src="https://img.shields.io/badge/TypeScript-Included-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript Included" />
+  <a href="https://github.com/hashirsajid58200p/zero-xlsx/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-111112?style=flat-square" alt="MIT License" /></a>
 </p>
 
 <p align="center">
-  <a href="https://www.patreon.com/c/HashirSajid"><img src="https://img.shields.io/badge/Tip%20Me-Patreon-FF424D?style=for-the-badge&logo=patreon&logoColor=white" alt="Tip me on Patreon" /></a>
-  <a href="https://x.com/hs58200p"><img src="https://img.shields.io/badge/Follow%20on%20X-%40hs58200p-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow on X" /></a>
-  <a href="https://discord.com/users/1348037205976940547"><img src="https://img.shields.io/badge/Discord-hashirsajid58200p-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Connect on Discord" /></a>
-  <a href="https://github.com/hashirsajid58200p"><img src="https://img.shields.io/badge/GitHub-hashirsajid58200p-181717?style=for-the-badge&logo=github&logoColor=white" alt="Follow on GitHub" /></a>
+  <img src="https://raw.githubusercontent.com/hashirsajid58200p/zero-xlsx/main/docs/social-preview.png" alt="zero-xlsx JSON to styled Excel preview" width="760" />
 </p>
-
-<p align="center">
-  <img src="./docs/social-preview.png" alt="zero-xlsx preview converting JSON to styled Excel spreadsheet" width="760" />
-</p>
-
----
-
-## Why `zero-xlsx` Exists
-
-90% of Excel exports in web apps are typed JSON arrays turned into clean, styled reports. Existing libraries force painful trade-offs:
-
-| Feature | `exceljs` | `xlsx` (SheetJS npm) | `write-excel-file` | **`zero-xlsx`** |
-| :--- | :---: | :---: | :---: | :---: |
-| **Gzipped Size** | ~500 KB | ~150 KB | ~25 KB | **8.1 KB** |
-| **Runtime Dependencies** | 9 | 7 | 2 | **0** |
-| **Edge / Workers / Browser** | Node polyfill pain | Partial | Yes | **Native (Zero Polyfill)** |
-| **Built-in Executive Themes** | Manual (80+ lines) | Paid Pro only | Manual | **5 Themes (`emerald`, `corporate`, ...)** |
-| **Cached Formula `<v>` Values** | Manual | No | No *(shows 0 in previews)* | **Automatic (`sum`, `avg`, `count`, `min`, `max`)** |
-| **Title Banner + Print Fit-to-Page + RTL** | Manual XML | No | No | **1-Line Built-in** |
-| **Nested Dot-Path Keys (`a.b.c`)** | No | No | No | **Built-in** |
-| **Formula Injection Defense** | No | No | No | **Default ON (`escapeFormulas`)** |
-| **Zero-Config CLI (`npx`)** | No | Separate | No | **Included** |
-| **Maintenance Status** | Unmaintained (2023) | Frozen on npm (2022) | Active | **Modern 2026 TS/ESM** |
 
 ---
 
@@ -53,75 +27,97 @@
 
 ```bash
 npm install zero-xlsx
-# or
-pnpm add zero-xlsx
-# or
-bun add zero-xlsx
 ```
 
-Works natively in **Node.js 18+**, **Browsers**, **Cloudflare Workers**, **Vercel Edge**, **Deno**, and **Bun** — zero polyfills required.
+Supports **Node.js 18+**, **Browsers**, **Cloudflare Workers**, **Vercel Edge**, **Deno**, and **Bun** with zero Node.js built-ins or polyfills in the library bundle.
 
 ---
 
 ## Quick Start
 
-### 1. One-Line Zero-Config Export
-
 ```ts
 import { toXlsx } from 'zero-xlsx';
 
-const bytes = await toXlsx(
-  [
-    { firstName: 'Ayesha', monthlySpend: 1200, active: true },
-    { firstName: 'Bilal', monthlySpend: 450, active: false },
-  ],
-  { theme: 'emerald' }
-);
-```
+interface Invoice {
+  id: string;
+  customer: { name: string; city: string };
+  amount: number;
+  margin: number;
+  dueDate: Date;
+}
 
-Automatically humanizes headers (`First Name`, `Monthly Spend`), sizes columns cleanly, freezes the header row, enables Excel AutoFilter dropdowns, and applies zebra striping.
-
-### 2. Full Styled Executive Report (Cached Formulas, Nested Keys, Print-Ready)
-
-```ts
-import { toXlsx } from 'zero-xlsx';
-
-const bytes = await toXlsx({
+const bytes = await toXlsx<Invoice>(invoices, {
   theme: 'emerald',
-  sheets: [
+  title: 'Q4 2026 Revenue Report',
+  print: true,
+  columns: [
+    { key: 'id', header: 'Invoice #', width: 14, summary: { label: 'Totals' } },
+    { key: 'customer.name', header: 'Client', summary: 'count' },
+    { key: 'customer.city', header: 'City' },
     {
-      name: 'Q4 Invoices',
-      title: 'Q4 2026 Executive Revenue Report',
-      subtitle: 'Exported offline with zero-xlsx',
-      print: true, // Landscape A4 + Fit all columns to 1 page wide
-      rows: invoices,
-      columns: [
-        { key: 'id', header: 'Invoice #', width: 15, summary: { label: 'Total' } },
-        { key: 'customer.name', header: 'Client', summary: 'count' },
-        { key: 'customer.city', header: 'City' },
-        {
-          key: 'amount',
-          header: 'Amount',
-          format: { currency: 'PKR', decimals: 0 },
-          summary: 'sum', // Writes BOTH <f>SUM(...)</f> AND pre-computed <v> value!
-          style: (v) =>
-            typeof v === 'number' && v < 0
-              ? { color: '#DC2626', bold: true }
-              : { color: '#15803D', bold: true },
-        },
-        { key: 'margin', header: 'Margin', format: 'percent', summary: 'avg' },
-        { key: 'dueDate', header: 'Due Date', format: 'date' },
-        {
-          header: 'Portal',
-          value: (row) => ({ text: 'Open Invoice', url: row.portal }),
-        },
-      ],
+      key: 'amount',
+      header: 'Amount',
+      format: 'currency',
+      summary: 'sum',
+      style: (v) =>
+        typeof v === 'number' && v < 0
+          ? { color: '#DC2626', bold: true }
+          : { color: '#15803D', bold: true },
     },
+    { key: 'margin', header: 'Margin', format: 'percent', summary: 'avg' },
+    { key: 'dueDate', header: 'Due Date', format: 'date' },
   ],
 });
 ```
 
-### 3. Next.js App Router / Hono / Cloudflare Workers (1-Line HTTP Response)
+### Rendered Spreadsheet Output
+
+| Invoice # | Client | City | Amount | Margin | Due Date |
+| :--- | :--- | :--- | ---: | ---: | :---: |
+| INV-2026-01 | Northstar IT Solutions | Lahore | $2,450.50 | 34.0% | 2026-12-31 |
+| INV-2026-02 | Delta Managed Services | Karachi | $1,890.00 | 28.0% | 2027-01-05 |
+| INV-2026-03 | Atlas Cloud Ops | Islamabad | ($320.00) | 12.0% | 2027-01-12 |
+| **Totals** | **3** `=COUNTA(B3:B5)` | | **$4,020.50** `=SUM(D3:D5)` | **24.7%** `=AVERAGE(E3:E5)` | |
+
+Every summary cell writes both the live OOXML `<f>` formula and the pre-computed `<v>` cached result, so totals display immediately in macOS Quick Look, Gmail previews, mobile viewers, and spreadsheets that do not recalculate on open.
+
+---
+
+## Contents
+
+- [Runtime Guides (Node, Browser, Next.js / Edge, CLI)](#runtime-guides)
+- [Built-in Themes](#built-in-themes)
+- [Comparison & Trade-offs](#comparison--trade-offs)
+- [API Reference](#api-reference)
+- [Measured Benchmark](#measured-benchmark)
+- [Security](#security)
+- [Architecture](#architecture)
+
+---
+
+## Runtime Guides
+
+<details open>
+<summary><strong>Zero-config array export (Node.js / Bun / Deno)</strong></summary>
+
+```ts
+import { writeFileSync } from 'node:fs';
+import { toXlsx } from 'zero-xlsx';
+
+const xlsx = await toXlsx([
+  { firstName: 'Ayesha', monthlySpend: 1200, active: true },
+  { firstName: 'Bilal', monthlySpend: 450, active: false },
+]);
+
+writeFileSync('customers.xlsx', xlsx);
+```
+
+Columns are inferred automatically, headers are humanized (`First Name`, `Monthly Spend`), widths adjust to content, and the header row is frozen with AutoFilter enabled.
+
+</details>
+
+<details>
+<summary><strong>Next.js App Router, Hono, & Cloudflare Workers (Web Response)</strong></summary>
 
 ```ts
 import { toXlsxResponse } from 'zero-xlsx';
@@ -135,48 +131,187 @@ export async function GET() {
 }
 ```
 
-### 4. Browser Instant Download
+Sets `Content-Type`, `Content-Disposition`, `Content-Length`, and `Cache-Control: no-store` headers automatically.
+
+</details>
+
+<details>
+<summary><strong>Browser direct download & Blob</strong></summary>
 
 ```ts
-import { downloadXlsx } from 'zero-xlsx';
+import { downloadXlsx, toXlsxBlob } from 'zero-xlsx';
 
-button.onclick = () =>
-  downloadXlsx(rows, 'report.xlsx', { theme: 'emerald', title: 'Monthly Report' });
+// Trigger an immediate file download in the browser
+await downloadXlsx(rows, 'report.xlsx', { theme: 'emerald' });
+
+// Or obtain a Blob for uploading or sharing
+const blob = await toXlsxBlob(rows);
 ```
 
-### 5. RTL Reports (Urdu / Arabic / Hebrew)
+</details>
+
+<details>
+<summary><strong>Multi-sheet workbooks, hyperlinks, & RTL (Urdu / Arabic / Hebrew)</strong></summary>
 
 ```ts
-const bytes = await toXlsx(rows, {
-  name: 'اردو رپورٹ',
-  title: 'ماہانہ سیلز رپورٹ',
-  rtl: true,
-  theme: 'emerald',
+import { toXlsx } from 'zero-xlsx';
+
+const bytes = await toXlsx({
+  theme: 'corporate',
+  sheets: [
+    {
+      name: 'Invoices',
+      title: 'Q4 Invoices',
+      subtitle: 'All figures in PKR',
+      rows: invoices,
+      columns: [
+        { key: 'id', header: 'Invoice #' },
+        { key: 'amount', header: 'Amount', format: { currency: 'PKR', decimals: 0 }, summary: 'sum' },
+        { header: 'Portal', value: (row) => ({ text: 'Open', url: row.portalUrl }) },
+      ],
+    },
+    {
+      name: 'اردو رپورٹ',
+      theme: 'midnight',
+      title: 'ماہانہ مالیاتی خلاصہ',
+      rtl: true,
+      rows: [{ item: 'کلاؤڈ ہوسٹنگ', cost: 45000 }],
+      columns: [
+        { key: 'item', header: 'تفصیل', summary: { label: 'کل رقم' } },
+        { key: 'cost', header: 'رقم (PKR)', format: { currency: 'PKR', decimals: 0 }, summary: 'sum' },
+      ],
+    },
+  ],
 });
 ```
 
-### 6. Zero-Config CLI (`npx zero-xlsx`)
+</details>
 
-Convert any JSON array or workbook file straight from your terminal or pipe:
+<details>
+<summary><strong>Zero-config CLI (<code>npx zero-xlsx</code>)</strong></summary>
+
+Convert a JSON file or piped stream into a styled `.xlsx` report:
 
 ```bash
 npx zero-xlsx data.json -o report.xlsx --theme emerald --title "Q4 Sales" --landscape
 
-# Or pipe from curl / jq
+# Or pipe from stdin
 cat invoices.json | npx zero-xlsx -o invoices.xlsx --theme corporate --rtl
 ```
+
+| Flag | Description |
+| :--- | :--- |
+| `-o, --out <file>` | Output `.xlsx` path (default: `<input>.xlsx` or `export.xlsx`) |
+| `-t, --theme <name>` | `clean`, `emerald`, `corporate`, `minimal`, or `midnight` |
+| `-s, --sheet <name>` | Worksheet tab name |
+| `--title <text>` | Add a merged report title banner at Row 1 |
+| `--subtitle <text>` | Add a merged subtitle banner beneath `--title` |
+| `--landscape` | Enable print-ready Landscape A4 fit-to-1-page-wide setup |
+| `--rtl` | Enable Right-to-Left worksheet layout |
+| `--no-freeze` | Disable frozen header row |
+| `--no-filter` | Disable Excel AutoFilter dropdowns |
+
+</details>
 
 ---
 
 ## Built-in Themes
 
-| Theme | Header Style | Best For |
+| Theme | Header Fill | Zebra Striping | Summary Row |
+| :--- | :--- | :--- | :--- |
+| `'clean'` *(default)* | Slate `#F1F5F9` | `#F8FAFC` | Soft indigo `#EEF2FF` |
+| `'emerald'` | Emerald `#16A34A` | `#F0FDF4` | Mint `#DCFCE7` |
+| `'corporate'` | Navy `#1E3A8A` | `#F3F6FB` | Ice blue `#DBEAFE` |
+| `'minimal'` | White `#FFFFFF` | Off | Light neutral `#F4F4F5` |
+| `'midnight'` | Obsidian `#18181B` | `#F8FAFC` | Slate `#E2E8F0` |
+
+---
+
+## Comparison & Trade-offs
+
+*Snapshot verified against public npm registry metadata as of December 2026.*
+
+| Capability | `exceljs` (`4.4.0`) | `xlsx` (`0.18.5` npm) | `write-excel-file` (`4.1.23`) | **`zero-xlsx` (`0.1.0`)** |
+| :--- | :---: | :---: | :---: | :---: |
+| **Write styled `.xlsx`** | Yes (manual setup) | Paid Pro edition | Yes (per-cell options) | **Yes (1-line themes + conditional)** |
+| **Read / parse `.xlsx`** | **Yes** | **Yes** | No *(separate package)* | **No (write-only)** |
+| **Runtime Dependencies** | 9 | 7 | 2 | **0** |
+| **Library Gzipped Size** | ~500 KB | ~150 KB | ~25 KB | **10.5 KB** *(unminified)* |
+| **Edge / Workers Support** | Requires polyfills | Partial | Yes | **Native (0 Node built-ins)** |
+| **Cached `<v>` Summary Formulas** | Manual | Manual | No | **Automatic** |
+| **Merged Title, Print Fit, RTL** | Manual XML/API | Paid / Manual | Manual | **1-line options** |
+| **Formula Injection Guard** | Opt-in manual | Opt-in manual | Opt-in manual | **Enabled by default** |
+| **Last npm Release** | Oct 2023 | Mar 2022 | Dec 2026 | **Dec 2026** |
+
+### When to Choose Another Library
+- **Need to read, parse, or modify existing `.xlsx` templates?** Use **SheetJS (`xlsx`)** or **ExcelJS** — `zero-xlsx` is intentionally write-only to stay tiny and dependency-free.
+- **Need embedded charts, pivot tables, images, or streaming 1M+ row workbooks?** Use **ExcelJS** or a server-side native library.
+- **Need fast, typed JSON-to-styled-`.xlsx` report exports in Node, browsers, or Edge runtimes?** `zero-xlsx` is built specifically for that job.
+
+---
+
+## API Reference
+
+### Exports
+- `toXlsx(rows, options?)` / `toXlsx(sheetOrWorkbook)` → `Promise<Uint8Array>`
+- `toXlsxBlob(input, options?)` → `Promise<Blob>`
+- `toXlsxResponse(input, filename?, options?)` → `Promise<Response>`
+- `downloadXlsx(input, filename?, options?)` → `Promise<void>` *(browser only)*
+- `XLSX_MIME_TYPE` → `'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'`
+
+<details>
+<summary><strong><code>SheetInput&lt;T&gt;</code> options</strong></summary>
+
+| Option | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `rows` | `readonly T[]` | required | Array of row objects (supports TypeScript `interface` types) |
+| `name` | `string` | `'Sheet1'` | Tab name (sanitized to <=31 Excel-safe chars, deduplicated) |
+| `title` | `string` | — | Merged report title banner row at top of sheet |
+| `subtitle` | `string` | — | Merged subtitle row beneath `title` |
+| `columns` | `ColumnDef<T>[]` | inferred | Column headers, widths, formats, styles, and summary formulas |
+| `theme` | `ThemeName` | `'clean'` | `'clean' \| 'emerald' \| 'corporate' \| 'minimal' \| 'midnight'` |
+| `freezeHeader` | `boolean` | `true` | Freezes rows above data when scrolling |
+| `autoFilter` | `boolean` | `true` | Adds Excel filter dropdowns to header row |
+| `zebra` | `boolean` | theme default | Alternating row background striping |
+| `rtl` | `boolean` | `false` | Right-to-Left worksheet view (`rightToLeft="1"`) |
+| `print` | `boolean \| PrintOptions` | `false` | `true` = Landscape A4, `fitToWidth: 1`, `fitToHeight: 0` |
+| `escapeFormulas` | `boolean` | `true` | Neutralizes plain strings starting with `=`, `+`, `-`, `@` |
+
+</details>
+
+<details>
+<summary><strong><code>ColumnDef&lt;T&gt;</code> &amp; <code>CellFormat</code> options</strong></summary>
+
+| Option | Type | Description |
 | :--- | :--- | :--- |
-| `'clean'` *(default)* | Soft slate `#F1F5F9` + subtle borders | Everyday exports & dashboards |
-| `'emerald'` | Crisp emerald `#16A34A` + mint zebra | Financial sheets & brand reports |
-| `'corporate'` | Deep navy `#1E3A8A` + ice-blue totals | Client-facing & enterprise reports |
-| `'minimal'` | Borderless editorial white | Clean raw tables without heavy chrome |
-| `'midnight'` | Obsidian `#18181B` header + clean body | Modern SaaS & developer reports |
+| `key` | `keyof T \| string` | Top-level key (full autocomplete) or nested dot-path (`'customer.address.city'`) |
+| `header` | `string` | Column header label (auto-humanized from `key` if omitted) |
+| `value` | `(row, idx) => CellValue` | Custom value extractor; supports primitives, `Date`, `{ text, url }`, `{ formula, result }` |
+| `format` | `CellFormat` | `'auto' \| 'text' \| 'number' \| 'integer' \| 'currency' \| 'percent' \| 'date' \| 'datetime' \| { currency, decimals? } \| { custom }` |
+| `style` | `CellStyle \| (val, row, idx) => CellStyle` | Static or conditional cell styling (`bold`, `italic`, `color`, `fill`, `align`, `border`, `wrapText`) |
+| `summary` | `SummaryType` | `'sum' \| 'avg' \| 'count' \| 'min' \| 'max' \| { label } \| { formula, result? }` |
+| `width` / `minWidth` / `maxWidth` | `number` | Fixed column width or auto-width bounds (default `10`–`48`) |
+
+</details>
+
+---
+
+## Measured Benchmark
+
+Reproduce locally with `pnpm run bench` (Node.js v24, 10,000 rows × 7 columns = **70,000 styled cells**, merged title banner, currency/percent/date formats, cached summary formulas, and native Web `CompressionStream('deflate-raw')` compression):
+
+| Metric | Measured Value |
+| :--- | ---: |
+| **Library Bundle (`dist/index.js`, unminified)** | **42.7 KB raw / 10.5 KB gzipped** |
+| **Runtime Dependencies** | **0** |
+| **10,000 Rows × 7 Cols (70,000 cells)** | **~200 ms** |
+| **Compressed `.xlsx` Output** | **378.9 KB** |
+
+---
+
+## Security
+
+Plain string cells starting with `=`, `+`, `-`, `@`, `\t`, or `\r` are prefixed with a leading apostrophe by default (`escapeFormulas: true`) to defend against spreadsheet formula injection (CSV/Excel DDE). Explicit `{ formula: 'SUM(A2:A10)' }` values remain active formulas. Set `escapeFormulas: false` on a sheet or workbook to disable neutralization when exporting trusted formula strings.
 
 ---
 
@@ -195,35 +330,14 @@ flowchart LR
 
 ---
 
-## Measured Benchmark
+## Support & Links
 
-Run locally anytime with `pnpm run bench` (Node.js v24, 10,000 rows × 7 columns = **70,000 styled cells**, merged title banner, currency/percent/date formatting, live summary formulas with cached `<v>` values, and native DEFLATE compression):
-
-| Metric | Measured Result |
-| :--- | ---: |
-| **Library Bundle (`dist/index.js`)** | **25.3 KB raw / 8.1 KB gzipped** |
-| **Runtime Dependencies** | **0** |
-| **10,000 Rows × 7 Cols (70,000 cells)** | **~200 ms** |
-| **Compressed `.xlsx` Output** | **378.9 KB** |
-
----
-
-## Security: Built-in Excel Formula Injection Defense
-
-Plain string cells starting with `=`, `+`, `-`, `@`, `\t`, or `\r` are automatically neutralized with a leading apostrophe (`escapeFormulas: true` by default) to prevent CSV/Excel DDE injection attacks — while explicit `{ formula: 'SUM(A2:A10)' }` cells remain active formulas. Set `escapeFormulas: false` to opt out per sheet or workbook.
-
----
-
-## Development
-
-```bash
-pnpm install
-pnpm run typecheck
-pnpm test
-pnpm run bench
-```
-
----
+<p align="center">
+  <a href="https://www.patreon.com/c/HashirSajid"><img src="https://img.shields.io/badge/Patreon-Support-FF424D?style=for-the-badge&logo=patreon&logoColor=white" alt="Support on Patreon" /></a>
+  <a href="https://x.com/hs58200p"><img src="https://img.shields.io/badge/X-%40hs58200p-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow on X" /></a>
+  <a href="https://discord.com/users/1348037205976940547"><img src="https://img.shields.io/badge/Discord-hashirsajid58200p-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Connect on Discord" /></a>
+  <a href="https://github.com/hashirsajid58200p/zero-xlsx"><img src="https://img.shields.io/badge/GitHub-zero--xlsx-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repository" /></a>
+</p>
 
 ## License
 

@@ -1,28 +1,71 @@
 {
-  "name": "smartbook",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "name": "zero-xlsx",
+  "version": "0.1.0",
+  "description": "Zero-dependency, tiny (<10KB) TypeScript JSON-to-XLSX exporter with themes, cached formulas, print setup, RTL, and Edge/Browser/Node support.",
+  "license": "MIT",
+  "author": "Hashir Sajid <hashirsajid58200p@gmail.com>",
+  "homepage": "https://github.com/hashirsajid58200p/zero-xlsx#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hashirsajid58200p/SmartBook.git"
+    "url": "git+https://github.com/hashirsajid58200p/zero-xlsx.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "bugs": {
-    "url": "https://github.com/hashirsajid58200p/SmartBook/issues"
+    "url": "https://github.com/hashirsajid58200p/zero-xlsx/issues"
   },
-  "homepage": "https://github.com/hashirsajid58200p/SmartBook#readme",
-  "dependencies": {
-    "axios": "^1.13.2",
-    "cors": "^2.8.5",
-    "dotenv": "^17.2.3",
-    "express": "^5.2.1",
-    "jsonwebtoken": "^9.0.3",
-    "nodemon": "^3.1.11"
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "zero-xlsx": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "assets/icon-128.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "xlsx",
+    "excel",
+    "json-to-xlsx",
+    "json-to-excel",
+    "export-excel",
+    "excel-export",
+    "styled-xlsx",
+    "spreadsheet",
+    "typescript",
+    "esm",
+    "zero-dependency",
+    "edge",
+    "cloudflare-workers",
+    "nextjs",
+    "browser",
+    "exceljs-alternative",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm run build && node --test tests/*.test.mjs",
+    "bench": "pnpm run build && node examples/benchmark.mjs",
+    "prepublishOnly": "pnpm run typecheck && pnpm test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
   }
 }
